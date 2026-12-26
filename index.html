@@ -73,10 +73,14 @@ footer{grid-column:1/-1;font-size:13px;color:var(--mute);border-top:1px solid va
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-a:#fff;--btn-b:rgba(255,255,255,.6);--btn-c:rgba(0,0,0,0);--btn-fg:#121213}}
 :root[data-theme="dark"]{--btn-a:#fff;--btn-b:rgba(255,255,255,.6);--btn-c:rgba(0,0,0,0);--btn-fg:#121213}
 @keyframes rainbow{0%{background-position:0%}100%{background-position:200%}}
-.cta{position:relative;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 22px;border:.08rem solid transparent;border-radius:999px;font-size:13px;font-weight:500;color:var(--btn-fg);cursor:pointer;background-image:linear-gradient(var(--btn-a),var(--btn-a)),linear-gradient(var(--btn-a) 50%,var(--btn-b) 80%,var(--btn-c)),var(--rainbow);background-size:200%;background-clip:padding-box,border-box,border-box;background-origin:border-box;animation:rainbow 2s infinite linear;transition:opacity .15s}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;align-self:flex-start}
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 22px;border:.08rem solid transparent;border-radius:999px;font-size:13px;font-weight:500;color:var(--btn-fg);cursor:pointer;background-image:linear-gradient(var(--btn-a),var(--btn-a)),linear-gradient(var(--btn-a) 50%,var(--btn-b) 80%,var(--btn-c)),var(--rainbow);background-size:200%;background-clip:padding-box,border-box,border-box;background-origin:border-box;animation:rainbow 2s infinite linear;transition:opacity .15s}
 .cta::before{content:"";position:absolute;bottom:-20%;left:50%;z-index:0;height:20%;width:60%;transform:translateX(-50%);background:var(--rainbow);background-size:200%;filter:blur(.8rem);animation:rainbow 2s infinite linear}
 .cta:hover{opacity:.9}
 .cta:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
+.cta-secondary{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s}
+.cta-secondary:hover{background:var(--card)}
+.cta-secondary:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cta,.cta::before{animation:none}}
 </style>
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -89,7 +93,10 @@ footer{grid-column:1/-1;font-size:13px;color:var(--mute);border-top:1px solid va
   <h1>Abdul Monir</h1>
   <p>A product designer based in <span id="cityTxt">Your City</span>, whose background shapes polished, user-centered interfaces that balance aesthetics and usability.</p>
   <p class="mute">Senior Product Designer | Shipping 0→1 | AI Products &amp; B2B SaaS, B2C</p>
-  <a class="cta" href="#">Book a call</a>
+  <div class="cta-row">
+    <a class="cta" href="#">Book a call</a>
+    <a class="cta-secondary" href="assets/abdul-monir-resume.pdf" download="Abdul-Monir-Resume.pdf">Download resume</a>
+  </div>
 
   <div>
     <div class="tabs" role="tablist">
